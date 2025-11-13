@@ -91,9 +91,9 @@ __global__ void transpose_and_pack_fp32_into_ue8m0(float* sf, uint32_t* out, con
         // Pack and store
         uint32_t packed = 0;
         packed |= (values[0] >> 23u);
-        packed |= (values[1] >> 15u);
-        packed |= (values[2] >>  7u);
-        packed |= (values[3] <<  1u);
+        packed |= (values[1] >> 23u) << 8u;
+        packed |= (values[2] >> 23u) << 16u;
+        packed |= (values[3] >> 23u) << 24u;
         if (const auto global_mn_idx = blockIdx.x * BLOCK_MN + mn_idx; global_mn_idx < mn)
             out[sf_k_pack_idx * tma_aligned_mn + global_mn_idx] = packed;
     }
